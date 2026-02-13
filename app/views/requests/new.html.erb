@@ -1,0 +1,30 @@
+<%= form_with model: @request, local: true do |f|%>
+    <div class="field">
+        <%= f.label :urgency_level %><br>
+        <%= f.number_field :urgency_level %>
+    </div>
+    
+    <div class="field">
+        <%= f.label :resource_type %><br>
+        <%= f.text_field :resource_type %>
+    </div>
+    
+    <div class="field">
+        <%= f.label :people_level %><br>
+        <%= f.number_field :people_level %>
+    </div>
+    
+    <div class="field">
+        <%= f.label :vulnerability %><br>
+        <%= f.check_box :vulnerability %>
+    </div>
+    
+    <div class="field">
+        <%= f.label :place %><br>
+        <%= f.text_field :place %>
+    </div>
+    
+    <div class="actions">
+        <%= f.submit "Create Request" %>
+    </div>
+<% end %>

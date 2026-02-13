@@ -1,0 +1,13 @@
+<h1>Requests</h1>
+<% @requests.each do |request| %>
+    <h2><%= link_to "Request ##{request.id}", request_path(request) %></h2>
+  <p><%= request.resource_type %></p>
+  <p><%= request.urgency_level %></p>
+  <p><%= request.people_level %></p>
+  <p><%= request.vulnerability %></p>
+  <p><%= request.place %></p>
+    <p><%= request.priority_score %></p>
+    <p><%= request.priority_level %></p>
+    <p><%= request.status %></p>
+<% end %>
+<%= link_to "New Request", new_request_path %>

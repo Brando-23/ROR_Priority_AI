@@ -1,0 +1,11 @@
+<h1>Request Details</h1>
+<p><strong>ID:</strong> <%= @request.id %></p>
+<p><strong>Resource Type:</strong> <%= @request.resource_type %></p>
+<p><strong>Urgency Level:</strong> <%= @request.urgency_level %></p>
+<p><strong>People Level:</strong> <%= @request.people_level %></p>
+<p><strong>Vulnerability:</strong> <%= @request.vulnerability %></p>
+<p><strong>Place:</strong> <%= @request.place %></p>
+<p><strong>Priority Score:</strong> <%= @request.priority_score %></p>
+<p><strong>Priority Level:</strong> <%= @request.priority_level %></p>
+<p><strong>Status:</strong> <%= @request.status %></p>
+<%= link_to "Back to Requests", requests_path %>
