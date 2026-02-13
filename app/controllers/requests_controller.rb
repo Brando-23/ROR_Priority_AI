@@ -2,7 +2,7 @@ class RequestsController < ApplicationController
   before_action :authenticate_user!
 
   def index 
-    @requests = current_user.admin? ? Request.all : current_user.requests
+    @requests = Request.all.order(priority_score: :desc)
   end
 
   def show 

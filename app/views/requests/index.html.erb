@@ -1,13 +1,24 @@
-<h1>Requests</h1>
-<% @requests.each do |request| %>
-    <h2><%= link_to "Request ##{request.id}", request_path(request) %></h2>
-  <p><%= request.resource_type %></p>
-  <p><%= request.urgency_level %></p>
-  <p><%= request.people_level %></p>
-  <p><%= request.vulnerability %></p>
-  <p><%= request.place %></p>
-    <p><%= request.priority_score %></p>
-    <p><%= request.priority_level %></p>
-    <p><%= request.status %></p>
-<% end %>
+<h1>All Requests</h1>
+
 <%= link_to "New Request", new_request_path %>
+
+<hr>
+
+<% @requests.each do |request| %>
+  <div class="request-card">
+    <h2>
+      <%= link_to "Request ##{request.id}", request_path(request) %>
+    </h2>
+
+    <p><strong>Resource:</strong> <%= request.resource_type %></p>
+    <p><strong>Urgency Level:</strong> <%= request.urgency_level %></p>
+    <p><strong>People Level:</strong> <%= request.people_level %></p>
+    <p><strong>Vulnerability:</strong> <%= request.vulnerability? ? "Yes" : "No" %></p>
+    <p><strong>Place:</strong> <%= request.place %></p>
+    <p><strong>Priority Score:</strong> <%= request.priority_score || "Calculating..." %></p>
+    <p><strong>Priority Level:</strong> <%= request.priority_level || "-" %></p>
+    <p><strong>Status:</strong> <%= request.status %></p>
+
+    <hr>
+  </div>
+<% end %>
