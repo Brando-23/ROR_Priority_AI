@@ -1,21 +1,109 @@
-<h1>Request Details</h1>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+          <h3 class="mb-0">Request Details</h3>
+        </div>
 
-<hr>
+        <div class="card-body">
 
-<p><strong>ID:</strong> <%= @request.id %></p>
-<p><strong>Name:</strong> <%= current_user.name %></p>
-<p><strong>Resource Type:</strong> <%= @request.resource_type %></p>
-<p><strong>Urgency Level:</strong> <%= @request.urgency_level %></p>
-<p><strong>People Level:</strong> <%= @request.people_level %></p>
-<p><strong>Vulnerability:</strong> <%= @request.vulnerability? ? "Yes" : "No" %></p>
-<p><strong>Place:</strong> <%= @request.place %></p>
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Request ID</div>
+            <div class="col-sm-8">#<%= @request.id %></div>
+          </div>
 
-<hr>
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Name</div>
+            <div class="col-sm-8"><%= current_user.name %></div>
+          </div>
 
-<p><strong>Priority Score:</strong> <%= @request.priority_score || "Calculating..." %></p>
-<p><strong>Priority Level:</strong> <%= @request.priority_level || "-" %></p>
-<p><strong>Status:</strong> <%= @request.status %></p>
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Resource Type</div>
+            <div class="col-sm-8">
+              <span class="badge bg-info text-dark">
+                <%= @request.resource_type %>
+              </span>
+            </div>
+          </div>
 
-<hr>
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Urgency Level</div>
+            <div class="col-sm-8">
+              <span class="badge bg-danger">
+                Level <%= @request.urgency_level %>
+              </span>
+            </div>
+          </div>
 
-<%= link_to "Back to Requests", requests_path %>
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">People Level</div>
+            <div class="col-sm-8">
+              <span class="badge bg-secondary">
+                Level <%= @request.people_level %>
+              </span>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Vulnerability</div>
+            <div class="col-sm-8">
+              <% if @request.vulnerability? %>
+                <span class="badge bg-danger">Yes</span>
+              <% else %>
+                <span class="badge bg-success">No</span>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Place</div>
+            <div class="col-sm-8"><%= @request.place %></div>
+          </div>
+
+          <hr>
+
+          <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Priority Level</div>
+            <div class="col-sm-8">
+              <% if @request.priority_level.present? %>
+                <span class="badge bg-warning text-dark">
+                  <%= @request.priority_level %>
+                </span>
+              <% else %>
+                -
+              <% end %>
+            </div>
+          </div>
+
+        <%if !current_user.admin?%>
+          <div class="row mb-4">
+            <div class="col-sm-4 fw-bold">Status</div>
+            <div class="col-sm-8">
+              <% if @request.status == "accepted" %>
+                <span class="badge bg-success">Accepted</span>
+              <% else %>
+                <span class="badge bg-warning text-dark">Pending</span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+          <div class="d-flex justify-content-between">
+            <%= link_to "Back to Requests", requests_path, class: "btn btn-outline-secondary" %>
+
+            <% if current_user&.admin? && @request.status != "accepted" %>
+              <%= button_to "Accept Request",
+                    accept_request_path(@request),
+                    method: :patch,
+                    class: "btn btn-success" %>
+            <% end %>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

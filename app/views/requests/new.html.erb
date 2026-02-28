@@ -1,32 +1,71 @@
-<%= form_with model: @request, local: true do |f| %>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
 
-  <div class="field">
-    <%= f.label :urgency_level %>
-    <%= f.number_field :urgency_level, min: 1, max: 5 %>
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+          <h4 class="mb-0">
+            <%= @request.new_record? ? "New Request" : "Edit Request" %>
+          </h4>
+        </div>
+
+        <div class="card-body">
+
+          <%= form_with model: @request, local: true do |f| %>
+
+            <!-- Urgency Level -->
+            <div class="mb-3">
+              <%= f.label :urgency_level, class: "form-label fw-bold" %>
+              <%= f.number_field :urgency_level,
+                    min: 1,
+                    max: 5,
+                    class: "form-control",
+                    placeholder: "Enter urgency level (1-5)" %>
+            </div>
+
+            <!-- Resource Type -->
+            <div class="mb-3">
+              <%= f.label :resource_type, class: "form-label fw-bold" %>
+              <%= f.text_field :resource_type,
+                    class: "form-control",
+                    placeholder: "Eg: Food, Medical, Shelter" %>
+            </div>
+
+            <!-- People Level -->
+            <div class="mb-3">
+              <%= f.label :people_level, class: "form-label fw-bold" %>
+              <%= f.number_field :people_level,
+                    min: 1,
+                    max: 5,
+                    class: "form-control",
+                    placeholder: "Enter people level (1-5)" %>
+            </div>
+
+            <!-- Vulnerability -->
+            <div class="form-check form-switch mb-3">
+              <%= f.check_box :vulnerability, class: "form-check-input" %>
+              <%= f.label :vulnerability, class: "form-check-label fw-bold" %>
+            </div>
+
+            <!-- Place -->
+            <div class="mb-4">
+              <%= f.label :place, class: "form-label fw-bold" %>
+              <%= f.text_field :place,
+                    class: "form-control",
+                    placeholder: "Enter affected location" %>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <%= f.submit "Submit Request",
+                    class: "btn btn-primary btn-lg" %>
+            </div>
+
+          <% end %>
+
+        </div>
+      </div>
+
+    </div>
   </div>
-
-  <div class="field">
-    <%= f.label :resource_type %>
-    <%= f.text_field :resource_type %>
-  </div>
-
-  <div class="field">
-    <%= f.label :people_level %>
-    <%= f.number_field :people_level%>
-  </div>
-
-  <div class="field">
-    <%= f.label :vulnerability %>
-    <%= f.check_box :vulnerability %>
-  </div>
-
-  <div class="field">
-    <%= f.label :place %>
-    <%= f.text_field :place %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit %>
-  </div>
-
-<% end %>
+</div>

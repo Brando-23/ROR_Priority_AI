@@ -1,24 +1,67 @@
-<h1>All Requests</h1>
-
-<%= link_to "New Request", new_request_path %>
-
-<hr>
-
-<% @requests.each do |request| %>
-  <div class="request-card">
-    <h2>
-      <%= link_to "Request ##{request.id}", request_path(request) %>
-    </h2>
-
-    <p><strong>Resource:</strong> <%= request.resource_type %></p>
-    <p><strong>Urgency Level:</strong> <%= request.urgency_level %></p>
-    <p><strong>People Level:</strong> <%= request.people_level %></p>
-    <p><strong>Vulnerability:</strong> <%= request.vulnerability? ? "Yes" : "No" %></p>
-    <p><strong>Place:</strong> <%= request.place %></p>
-    <p><strong>Priority Score:</strong> <%= request.priority_score || "Calculating..." %></p>
-    <p><strong>Priority Level:</strong> <%= request.priority_level || "-" %></p>
-    <p><strong>Status:</strong> <%= request.status %></p>
-
-    <hr>
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold">All Requests</h1>
+    <%if !current_user.admin?%>
+      <%= link_to "New Request", new_request_path, class: "btn btn-primary" %>
+    <% end %>
+    <%= link_to "Home", root_path, class: "btn btn-secondary" %>
   </div>
-<% end %>
+
+  <div class="row">
+    <% @requests.each do |request| %>
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h5 class="card-title">
+              <%= link_to "Request from #{request.place} by #{request.user&.name}", request_path(request), class: "text-decoration-none" %>
+            </h5>
+
+            <p class="mb-1"><strong>Resource:</strong> <%= request.resource_type %></p>
+            <p class="mb-1"><strong>People Level:</strong> <%= request.people_level %></p>
+            <p class="mb-1"><strong>Place:</strong> <%= request.place %></p>
+            <p class="mb-2">
+              <strong>Priority Level:</strong>
+              <% if request.priority_level.present? %>
+                <%if request.priority_level == "High"%>
+                <span class="badge bg-danger">
+                  <%= request.priority_level %>
+                </span>
+                <%elsif request.priority_level == "Medium"%>
+                <span class="badge bg-warning text-dark">
+                  <%= request.priority_level %>
+                </span>
+                <%else%>
+                <span class="badge bg-success">
+                  <%= request.priority_level %>
+                </span>
+                <%end%>
+              <% else %>
+                -
+              <% end %>
+            </p>
+        <%if !current_user.admin?%>
+            <p>
+              <strong>Status:</strong>
+              <% if request.status == "accepted" %>
+                <span class="badge bg-success">Accepted</span>
+              <% else %>
+                <span class="badge bg-warning text-dark">Pending</span>
+              <% end %>
+            </p>
+        <% end %>
+
+            <% if current_user&.admin? %>
+              <div class="d-flex gap-2 mt-3">
+                <%= button_to "Delete", request,
+                      method: :delete,
+                      data: { confirm: "Are you sure?" },
+                      class: "btn btn-outline-danger btn-sm" %>
+                </div>
+            <% end %>
+
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
